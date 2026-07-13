@@ -1,0 +1,80 @@
+<div class=" w-full h-fit pb-10 shadow-sm shadow-gray-800 bg-gray-900 text-gray-200 p-4 rounded-xl">
+  <div class="mb-2">
+    <h1 class="font-bold text-[24px]">Add product</h1>
+    <p>Add new product</p>
+  </div>
+
+  <hr class="text-gray-800"/>
+<!--name-->
+  <div class="pt-8 flex flex-col">
+    <label class="font-medium" for="name">Product Name</label>
+    <input
+      [(ngModel)]="productService.product.name"
+      type="text"
+      id="name"
+      class="border-1 py-3 px-4 mt-2 rounded-2xl border-gray-500 outline-0"
+      placeholder="Sting"
+    />
+  </div>
+<!--  category-->
+  <div class="pt-8 flex flex-col">
+    <label class="font-medium" for="category">Category</label>
+    <select
+      type="text"
+      id="category"
+      class="border-1 py-3 px-4 mt-2 rounded-2xl border-gray-500 outline-0"
+      placeholder="Sting"
+      [(ngModel)]="productService.product.category"
+    >
+      <option class="bg-gray-100 text-gray-900" value="" selected disabled>----------chose category----------</option>
+      <option class="bg-gray-100 text-gray-900" value="Drink">Drink</option>
+      <option class="bg-gray-100 text-gray-900" value="Food">Food</option>
+      <option class="bg-gray-100 text-gray-900" value="Other" >Other</option>
+    </select>
+  </div>
+  <div class="flex justify-between gap-4">
+<!--sell-price-->
+    <div class="pt-8 flex flex-col w-[50%]">
+      <label class="font-medium" for="sell-price">Sell Price</label>
+      <input
+        [(ngModel)]="productService.product.sell_price"
+        type="number"
+        id="sell-price"
+        class="border-1 py-3 px-4 mt-2 rounded-2xl border-gray-500 outline-0"
+        placeholder="Sell price"
+      />
+    </div>
+<!--  cost  -->
+    <div class="pt-8 flex flex-col w-[50%]">
+      <label class="font-medium" for="cost">Cost price</label>
+      <input
+        [(ngModel)]="productService.product.cost_price"
+        type="number"
+        id="cost"
+        class="w-[100%] border-1 py-3 px-4 mt-2 rounded-2xl border-gray-500 outline-0"
+        placeholder="Cost price"
+      />
+    </div>
+  </div>
+<!--img-url-->
+  <div class="pt-8 flex flex-col">
+    <label class="font-medium" for="img-url">image url</label>
+    <input
+      [(ngModel)]="productService.product.img_url"
+      type="text"
+      id="img-url"
+      class="border-1 py-3 px-4 mt-2 rounded-2xl border-gray-500 outline-0"
+      placeholder="Image url"
+    />
+  </div>
+  <div class="pt-8 flex gap-4 justify-end">
+    <button class="border-gray-800 px-6 py-2 rounded-md  outline-1 outline-gray-700" (click)="productService.clear_form()">Cancel</button>
+    @if(productService.index ==-1){
+      <button class="border-gray-800 px-6 py-2 rounded-md  bg-gray-800" (click)="on_save()">Add New</button>
+    }
+
+    @if(productService.index >=0){
+      <button class="border-gray-800 px-6 py-2 rounded-md  bg-gray-800" (click)="productService.update()">Update</button>
+    }
+  </div>
+</div>

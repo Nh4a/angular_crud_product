@@ -1,0 +1,55 @@
+
+
+<div class="overflow-x-auto rounded-xl shadow-lg border border-gray-700">
+  <table class="min-w-full bg-gray-900 text-gray-200">
+    <thead class="bg-gray-800 text-gray-100 uppercase text-sm">
+    <tr>
+      <th class="px-6 py-4 text-left">No</th>
+      <th class="px-6 py-4 text-left">Name</th>
+      <th class="px-6 py-4 text-left">Category</th>
+      <th class="px-6 py-4 text-left">Cost Price</th>
+      <th class="px-6 py-4 text-left">Sale Price</th>
+      <th class="px-6 py-4 text-center">Image</th>
+      <th class="px-6 py-4 text-center">Action</th>
+    </tr>
+    </thead>
+
+    <tbody class="divide-y divide-gray-700">
+    @for(item of product_list; track $index;let i = $index){
+      <tr class="hover:bg-gray-700 transition">
+        <td class="px-6 py-4">{{i+1}}</td>
+        <td class="px-6 py-4">{{item.name}}</td>
+        <td class="px-6 py-4">{{item.category}}</td>
+        <td class="px-6 py-4">$ {{item.cost_price}}</td>
+        <td class="px-6 py-4">$ {{item.sell_price}}</td>
+        <td class="px-6 py-4 text-center">
+          <img
+            [src]="item.img_url"
+            alt="Product"
+            class="w-14 h-14 rounded-lg object-cover mx-auto"
+          />
+        </td>
+        <td class="px-6 py-4">
+          <div class="flex justify-center gap-2">
+            <button
+              class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+              (click)="productService.set_to_form(i)"
+            >
+              Edit
+            </button>
+            <button
+              class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition"
+              (click)="productService.delete_by_index(i)"
+            >
+              Delete
+            </button>
+          </div>
+        </td>
+      </tr>
+
+    }
+
+    <!-- More rows -->
+    </tbody>
+  </table>
+</div>
